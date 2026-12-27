@@ -1036,6 +1036,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* cinematic intro: taller card on phones so caption and number never collide */
 @media (max-width:640px){.in-stage{aspect-ratio:1/1!important;width:88vw!important}.pnl .cap{bottom:6%;font-size:11px}}
 </style>
+<style id="skills-board">
+/* skills board (replaces the solar system) */
+.kit2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skg{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.skg summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "b c";align-items:center;gap:2px 12px;padding:18px 20px;cursor:default}
+.skg summary::-webkit-details-marker{display:none}
+.skg-n{grid-area:n;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+.skg-b{grid-area:b;font-size:14px;color:var(--muted)}
+.skg-c{grid-area:c;display:grid;place-items:center;min-width:34px;height:34px;padding:0 10px;border-radius:99px;background:var(--accent-soft,rgba(2,151,222,.12));color:var(--accent);font-weight:700;font-size:14px}
+.skg-x{display:none}
+.skg-list{list-style:none;margin:0;padding:0 20px 20px;display:flex;flex-wrap:wrap;gap:8px}
+.sk-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:99px;font-size:14.5px;font-weight:500;color:var(--ink);background:var(--bg)}
+.sk-chip .ti{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--muted);flex:none;padding:5px;box-sizing:border-box}
+.sk-chip .ti svg{width:100%;height:100%;fill:var(--ink)}
+.sk-chip.plain{padding-left:12px}
+.sk-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+@media (max-width:860px){
+  .kit2{grid-template-columns:1fr;gap:10px}
+  .skg summary{cursor:pointer;grid-template-columns:minmax(0,1fr) auto 24px;grid-template-areas:"n c x" "b c x";min-height:64px;padding:14px 16px}
+  .skg-x{display:block;grid-area:x;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .25s ease;justify-self:center}
+  .skg[open] .skg-x{transform:rotate(-135deg) translateY(-1px)}
+  .skg[open] summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+  .skg-list{padding:0 16px 16px}
+  .sk-chip{min-height:44px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.skg-x{transition:none}}
+</style>
 </head>
 <body>
 <script>window.PAGEMAP={"shipped":"shipped","experience":"experience","glance":"skills","recognition":"recognition","work":"case-studies","education":"education"};</script>
@@ -1320,10 +1347,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="label">Skills</div>
       <div><h2>The toolkit behind the work</h2></div>
     </div>
-    <div class="kit">
-      <div class="buckets" id="buckets" role="tablist" aria-label="Skill buckets"></div>
-      <div class="stage" id="stage" role="tabpanel" aria-live="polite"><div class="rings" id="rings" aria-hidden="true"></div><div class="core" id="core"></div></div>
-    </div>
+    <div class="kit2" id="kit2"></div>
   </section>
 
   <section id="recognition">
@@ -1794,90 +1818,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {id:"en", name:"Engineering", blurb:"How I build", items:[["UI/UX development"],["Microservices"],["APIs"],["GraphQL","graphql"],["AWS","amazonaws"],["CI/CD","githubactions"]]},
     {id:"ai", name:"AI & workflow", blurb:"How I work", items:[["Claude","claude"],["Gemini","googlegemini"],["n8n","n8n"],["Lovable","lovable"],["Figma","figma"],["Jira","jira"],["Confluence","confluence"],["Miro","miro"],["Notion","notion"]]}
   ];
-  const stage = $("#stage"), core = $("#core"), bucketsEl = $("#buckets");
-  let nodes = [], ax = -0.28, ay = 0, grow = 1, dragging = false, paused = false;
-  KIT.forEach(k => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "bucket"; b.setAttribute("role","tab"); b.dataset.id = k.id;
-    b.innerHTML = `<span class="bn">${k.name}</span><span class="bb">${k.blurb}</span><span class="bc">${k.items.length}</span>`;
-    b.addEventListener("click", () => b.getAttribute("aria-selected") === "true" ? closeKit() : openBucket(k.id));
-    bucketsEl.appendChild(b);
-  });
-  const ringsEl = $("#rings");
-  const PLANET = ["#F2A65A","#7FA6F2","#C79BEA"];
-  let tilt = .36, spin = 0, rings = 3;
-  stage.insertAdjacentHTML("beforeend", '<button class="kit-close" id="kitClose" type="button" aria-label="Close toolkit">✕ Close</button>');
-  $("#kitClose").addEventListener("click", () => closeKit());
-  function closeKit(){
-    $$(".bucket").forEach(b => b.setAttribute("aria-selected", "false"));
-    stage.querySelectorAll(".node").forEach(n => n.remove());
-    nodes = []; ringsEl.innerHTML = "";
-    core.innerHTML = `<span class="core-l">Pick a bucket</span>`;
-    stage.classList.add("closed"); stage.closest(".kit").classList.add("closed");
-  }
-  function openBucket(id){
-    stage.classList.remove("closed"); stage.closest(".kit").classList.remove("closed");
-    const k = KIT.find(x=>x.id===id);
-    $$(".bucket").forEach(b => b.setAttribute("aria-selected", b.dataset.id===id ? "true" : "false"));
-    core.innerHTML = `<span class="core-l">${k.name}</span>`;
-    core.classList.remove("bump"); void core.offsetWidth; core.classList.add("bump");
-    stage.querySelectorAll(".node").forEach(n => n.remove());
-    rings = k.items.length > 6 ? 3 : 2;
-    ringsEl.innerHTML = Array.from({length:rings},()=>'<span class="ring"></span>').join("");
-    const per = Array.from({length:rings},()=>0);
-    k.items.forEach((_,i)=>per[i % rings]++);
-    const seen = Array.from({length:rings},()=>0);
-    nodes = k.items.map(([n,slug],i) => {
-      const r = i % rings, j = seen[r]++;
-      const el = document.createElement("span");
-      el.className = "node"; el.tabIndex = 0; el.style.setProperty("--pc", PLANET[r]);
-      el.innerHTML = `<span class="ti"${slug?` data-slug="${slug}"`:""}>${initials(n)}</span>${n}`;
-      el.addEventListener("mouseenter", () => paused = true);
-      el.addEventListener("mouseleave", () => paused = false);
-      el.addEventListener("focus", () => paused = true);
-      el.addEventListener("blur", () => paused = false);
-      stage.appendChild(el);
-      return {el, ring: r, a: (j / per[r]) * Math.PI * 2 + r * .9, w: .0072 / Math.pow(r + 1, .75)};
-    });
-    paintIcons(stage);
-    grow = reduce ? 1 : 0;
-    draw();
-  }
-  function radii(){
-    const W = stage.clientWidth/2, H = stage.clientHeight/2;
-    const narrow = W * 2 < 560;
-    const RX = narrow ? Math.max(90, W - 58) : Math.max(110, Math.min(W - 70, 330));
-    const tt = narrow ? tilt * 3.4 : tilt;
-    return Array.from({length:rings},(_,k) => { const f = rings === 2 ? (k ? 1 : .62) : [.55,.78,1][k]; const rx = RX * f; return [rx, Math.min(rx * tt, (H - 30) * f)]; });
-  }
-  function draw(){
-    const W = stage.clientWidth/2, H = stage.clientHeight/2, R = radii();
-    const g = 1 - Math.pow(1 - grow, 3);
-    [...ringsEl.children].forEach((el,k) => { el.style.width = (R[k][0]*2*g)+"px"; el.style.height = (R[k][1]*2*g)+"px"; });
-    nodes.forEach(n => {
-      const t = n.a + spin * (1 + n.ring * .15);
-      const [rx, ry] = R[n.ring];
-      const x = Math.cos(t) * rx * g, y = Math.sin(t) * ry * g;
-      const d = (Math.sin(t) + 1) / 2;                       // 0 = behind the sun, 1 = in front
-      n.el.style.transform = `translate(-50%,-50%) translate(${(W + x).toFixed(1)}px,${(H + y).toFixed(1)}px) scale(${(.74 + .3*d).toFixed(3)})`;
-      n.el.style.opacity = (.45 + .55*d).toFixed(2);
-      n.el.style.zIndex = Math.round(d * 100);
-    });
-  }
-  function frame(){
-    if (!reduce && !paused && !dragging) nodes.forEach(n => n.a += n.w);
-    if (grow < 1) grow = Math.min(1, grow + .04);
-    draw();
-    requestAnimationFrame(frame);
-  }
-  let px = 0, py = 0;
-  stage.addEventListener("pointerdown", e => { if (e.target.closest(".kit-close")) return; dragging = true; px = e.clientX; py = e.clientY; stage.setPointerCapture(e.pointerId); stage.classList.add("grab"); });
-  stage.addEventListener("pointermove", e => { if (!dragging) return; spin += (e.clientX - px) * .01; tilt = Math.max(.18, Math.min(.62, tilt + (e.clientY - py) * .003)); px = e.clientX; py = e.clientY; if (reduce) draw(); });
-  const endDrag = () => { dragging = false; stage.classList.remove("grab"); };
-  stage.addEventListener("pointerup", endDrag); stage.addEventListener("pointercancel", endDrag);
-  addEventListener("resize", draw);
-  openBucket("pm");
-  if (!reduce) requestAnimationFrame(frame); else draw();
+  /* ===== skills board: accordion groups on phones, an open 2x2 grid on wider screens ===== */
+  const kitEl = $("#kit2");
+  kitEl.innerHTML = KIT.map((k,i) => `
+    <details class="skg" data-id="${k.id}"${i===0?" open":""}>
+      <summary><span class="skg-n">${k.name}</span><span class="skg-b">${k.blurb}</span><span class="skg-c" aria-label="${k.items.length} items">${k.items.length}</span><span class="skg-x" aria-hidden="true"></span></summary>
+      <ul class="skg-list">${k.items.map(([n,slug]) => `<li class="sk-chip${slug?"":" plain"}">${slug?`<span class="ti" data-slug="${slug}" aria-hidden="true">${initials(n)}</span>`:`<span class="dot" aria-hidden="true"></span>`}<span>${n}</span></li>`).join("")}</ul>
+    </details>`).join("");
+  const wide = matchMedia("(min-width:861px)");
+  const groups = [...kitEl.querySelectorAll(".skg")];
+  function layout(){ if (wide.matches) groups.forEach(g => g.open = true); else groups.forEach((g,i) => g.open = i === 0); }
+  layout(); wide.addEventListener("change", layout);
+  groups.forEach(g => g.addEventListener("toggle", () => {
+    if (wide.matches) { if (!g.open) g.open = true; return; }
+    if (g.open) groups.forEach(o => { if (o !== g) o.open = false; });
+  }));
+  groups.forEach(g => g.querySelector("summary").addEventListener("click", e => { if (wide.matches) e.preventDefault(); }));
 
   const TOOLMAP = {}; TOOLS.forEach(([g,list]) => list.forEach(([n,,cs]) => TOOLMAP[n] = cs));
 
