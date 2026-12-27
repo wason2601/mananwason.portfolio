@@ -1152,7 +1152,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <nav class="explore" aria-label="Explore">
     <a class="ex-card" href="shipped"><span class="label">Shipped</span><span class="ex-t">Five launch reviews: the question, what I shipped, what it moved.</span><span class="ex-go" aria-hidden="true">→</span></a>
     <a class="ex-card" href="experience"><span class="label">Experience</span><span class="ex-t">Verizon engineer to Vista APM to Indofast PM.</span><span class="ex-go" aria-hidden="true">→</span></a>
-    <a class="ex-card" href="skills"><span class="label">Skills</span><span class="ex-t">The toolkit behind the work, as a solar system.</span><span class="ex-go" aria-hidden="true">→</span></a>
+    <a class="ex-card" href="skills"><span class="label">Skills</span><span class="ex-t">The toolkit behind the work, grouped by how I use it.</span><span class="ex-go" aria-hidden="true">→</span></a>
     <a class="ex-card" href="recognition"><span class="label">Recognition</span><span class="ex-t">IIM-A runner-up, MakeMyTrip finalist, Verizon awards.</span><span class="ex-go" aria-hidden="true">→</span></a>
     <a class="ex-card" href="case-studies"><span class="label">Case studies</span><span class="ex-t">A small library of nine product cases and pitches.</span><span class="ex-go" aria-hidden="true">→</span></a>
     <a class="ex-card" href="education"><span class="label">Education</span><span class="ex-t">MBA from SPJIMR, B.Tech CSE from SRM.</span><span class="ex-go" aria-hidden="true">→</span></a>
@@ -2105,6 +2105,62 @@ document.addEventListener("click", function(e){
     var f=function(){w.classList.toggle('at-end',w.scrollLeft+w.clientWidth>=w.scrollWidth-4);};
     w.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
   });
+})();
+</script>
+<style id="seasonal">
+.season-mark{display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle;line-height:0}
+.season-mark svg{width:21px;height:23px;display:block}
+.season-mark.ny svg{width:20px;height:20px}
+#snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){#snow,#confetti{display:none}}
+</style>
+<script id="seasonal-js">
+/* Seasonal touch, Google-search style: December = light snowfall + a tree mark; January = a sparkle mark + one small confetti burst per visit.
+   Uses the visitor's own date, so it switches itself on and off. ?season=xmas|ny previews it. Off for reduced motion. */
+(function(){
+  var q=new URLSearchParams(location.search).get('season'), d=new Date(), m=d.getMonth();
+  var season=q==='xmas'||q==='ny'?q:(m===11?'xmas':(m===0?'ny':null));
+  if(!season)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var who=document.querySelector('.who');
+  if(who){
+    var s=document.createElement('span');s.className='season-mark '+season;
+    s.title=season==='xmas'?'Merry Christmas':'Happy '+(m===0?d.getFullYear():d.getFullYear()+1);
+    s.setAttribute('aria-hidden','true');
+    s.innerHTML=season==='xmas'
+      ?'<svg viewBox="0 0 18 20"><path d="M9 1.6l1 2.1 2.3.3-1.7 1.6.4 2.3L9 6.8 7 7.9l.4-2.3L5.7 4l2.3-.3z" fill="#FFC53D"/><path d="M9 6.5l4 4.6h-2.2l4 4.4H3.2l4-4.4H5z" fill="#1E9E5A"/><rect x="8" y="15.5" width="2" height="3" rx=".5" fill="#8A5A3C"/><circle cx="7.2" cy="12.6" r=".9" fill="#FC734D"/><circle cx="10.8" cy="14.2" r=".9" fill="#3DB3EC"/></svg>'
+      :'<svg viewBox="0 0 20 20"><g stroke-linecap="round" stroke-width="1.8"><path d="M10 2v4M10 14v4M2 10h4M14 10h4" stroke="#FFC53D"/><path d="M4.6 4.6l2.4 2.4M13 13l2.4 2.4M15.4 4.6L13 7M7 13l-2.4 2.4" stroke="#FC734D"/></g><circle cx="10" cy="10" r="1.8" fill="#3DB3EC"/></svg>';
+    who.appendChild(s);
+  }
+  if(reduce)return;
+  function canvas(id){var c=document.createElement('canvas');c.id=id;c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+    var x=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);function fit(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}fit();addEventListener('resize',fit);return [c,x]}
+  function dark(){var b=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255];return (+b[0]+ +b[1]+ +b[2])/3<128}
+  if(season==='xmas'){
+    var cx=canvas('snow'),c=cx[0],x=cx[1],N=Math.round(Math.min(42,Math.max(16,innerWidth/34))),F=[];
+    function flake(top){return {x:Math.random()*innerWidth,y:top?-10:Math.random()*innerHeight,r:.8+Math.random()*2.1,v:.25+Math.random()*.6,a:Math.random()*6.28,w:.004+Math.random()*.01}}
+    for(var i=0;i<N;i++)F.push(flake(false));
+    var col='',t0=0;
+    (function tick(t){
+      if(!document.hidden){
+        if(t-t0>1000){col=dark()?'150,200,235':'60,110,150';t0=t}
+        x.clearRect(0,0,innerWidth,innerHeight);
+        for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.a+=f.w;f.x+=Math.sin(f.a)*.35;
+          if(f.y>innerHeight+6){F[i]=flake(true);continue}
+          x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+(.55+f.r/6)+')';x.fill();x.lineWidth=.6;x.strokeStyle='rgba('+col+',.35)';x.stroke()}
+      }
+      requestAnimationFrame(tick);
+    })(0);
+  } else {
+    var seen=false;try{seen=sessionStorage.getItem('mw-ny')==='1';sessionStorage.setItem('mw-ny','1')}catch(e){}
+    if(seen&&!q)return;
+    var cc=canvas('confetti'),c2=cc[0],x2=cc[1],P=[],cols=['#FC734D','#3DB3EC','#FFC53D','#1E9E5A'],start=performance.now();
+    for(var j=0;j<70;j++)P.push({x:innerWidth*(.2+Math.random()*.6),y:-10-Math.random()*60,vx:(Math.random()-.5)*3,vy:1+Math.random()*2.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.2,w:4+Math.random()*4,h:7+Math.random()*6,c:cols[j%4]});
+    (function tick2(t){var e=t-start;x2.clearRect(0,0,innerWidth,innerHeight);
+      var fade=Math.max(0,1-Math.max(0,e-1800)/900);
+      P.forEach(function(p){p.vy+=.05;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x2.save();x2.globalAlpha=fade;x2.translate(p.x,p.y);x2.rotate(p.r);x2.fillStyle=p.c;x2.fillRect(-p.w/2,-p.h/2,p.w,p.h);x2.restore()});
+      if(e<2700)requestAnimationFrame(tick2);else c2.remove()})(start);
+  }
 })();
 </script>
 </body>
