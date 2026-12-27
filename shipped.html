@@ -1063,6 +1063,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media (prefers-reduced-motion:reduce){.skg-x{transition:none}}
 </style>
+<style id="brand-logos">
+/* official organisation logos (IIM Ahmedabad, MakeMyTrip, Netflix, Airtel, Paytm, Emergent) */
+.logo.brand{background:#fff;border-color:var(--line);padding:6px;overflow:hidden}
+.logo.brand img{width:100%;height:100%;object-fit:contain;display:block}
+.logo.brand.wide{width:auto;min-width:44px;padding:0 10px}
+.logo.brand.wide img{width:auto;height:46%;max-width:120px}
+.logo.brand.fill{padding:0}
+.logo.sm.brand{padding:4px}
+.logo.sm.brand.wide{padding:0 7px}
+.logo.sm.brand.wide img{max-width:84px}
+.logo.sm.brand.fill{padding:0}
+.sp-mono.sp-img{background:#fff;border-color:#fff;padding:4px;overflow:hidden;opacity:1}
+.sp-mono.sp-img img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
 </head>
 <body>
 <script>window.PAGEMAP={"shipped":"shipped","experience":"experience","glance":"skills","recognition":"recognition","work":"case-studies","education":"education"};</script>
@@ -1360,13 +1374,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
     <div class="awards">
       <a class="award" href="https://stream-iodine-d2a.notion.site/2nd-Runner-Up-PM-Live-IIM-Ahemdabad-2303fbed277d809095c7d1fc62ac78e1" target="_blank" rel="noopener">
-        <div class="top-row"><span class="rank">2nd Runner-Up</span><span class="logo edu">IIMA</span></div>
+        <div class="top-row"><span class="rank">2nd Runner-Up</span><span class="logo brand" role="img" aria-label="IIM Ahmedabad logo"><img src="logos/iima.png" alt="" aria-hidden="true"></span></div>
         <h3>PM Live · IIM Ahmedabad</h3>
         <p>Netflix India growth case: live sports and regional content with watch parties, built on a 45+ user survey and RICE prioritization.</p>
         <span class="go">View award ↗</span>
       </a>
       <a class="award" href="https://stream-iodine-d2a.notion.site/National-Finalist-MMT-s-Young-Turks-Business-Challenge-2303fbed277d80b6b06ed52305004ae2" target="_blank" rel="noopener">
-        <div class="top-row"><span class="rank">National Finalist</span><span class="logo" data-slug="makemytrip">MMT</span></div>
+        <div class="top-row"><span class="rank">National Finalist</span><span class="logo brand wide" role="img" aria-label="MakeMyTrip logo" data-mark="logos/makemytrip-mark.png"><img src="logos/makemytrip.png" alt="" aria-hidden="true"></span></div>
         <h3>MakeMyTrip Young Turks' Business Challenge</h3>
         <p>NegotiaStay: a bid-and-counter-offer flow to move Tier-2 and Tier-3 hotel bookings online.</p>
         <span class="go">View award ↗</span>
@@ -1410,7 +1424,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <article id="case-netflix" class="case" data-tags="competition growth">
         <div class="body">
           <div class="tagrow"><span class="kind">Retention · Streaming</span><span class="badge">2nd Runner-Up · IIM-A</span></div>
-          <div class="title"><span class="logo" data-slug="netflix">N</span><h3>Netflix: new audiences in India</h3></div>
+          <div class="title"><span class="logo brand fill" role="img" aria-label="Netflix logo"><img src="logos/netflix.png" alt="" aria-hidden="true"></span><h3>Netflix: new audiences in India</h3></div>
           <p class="prob">Growth had stalled despite price cuts. A survey of 45+ users found 60% wanted live sports and many lacked regional content.</p>
           <dl class="hm"><dt>Bet</dt><dd>FlixTV: live sports and regional shows, with NetFam watch parties</dd><dt>Metric</dt><dd>MAU, churn, live viewership, CLV</dd></dl>
         </div>
@@ -1436,7 +1450,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <article id="case-mmt" class="case" data-tags="competition growth">
         <div class="body">
           <div class="tagrow"><span class="kind">Offline → online · Travel</span><span class="badge">National Finalist</span></div>
-          <div class="title"><span class="logo" data-slug="makemytrip">MMT</span><h3>MakeMyTrip: moving hotel bookings online</h3></div>
+          <div class="title"><span class="logo brand wide" role="img" aria-label="MakeMyTrip logo" data-mark="logos/makemytrip-mark.png"><img src="logos/makemytrip.png" alt="" aria-hidden="true"></span><h3>MakeMyTrip: moving hotel bookings online</h3></div>
           <p class="prob">Online channels account for under 20% of hotel bookings. Tier-2 and Tier-3 travellers distrust online prices and prefer to negotiate.</p>
           <dl class="hm"><dt>Bet</dt><dd>NegotiaStay: bid a price and let hotels counter-offer</dd><dt>Metric</dt><dd>North star: number of hotel bookings</dd></dl>
         </div>
@@ -1463,7 +1477,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <article id="case-airtel" class="case" data-tags="growth">
         <div class="body">
           <div class="tagrow"><span class="kind">Engagement · OTT</span><span class="ctx">Product case</span></div>
-          <div class="title"><span class="logo">AX</span><h3>Airtel Xstream: Watch Together</h3></div>
+          <div class="title"><span class="logo brand" role="img" aria-label="Airtel logo"><img src="logos/airtel.png" alt="" aria-hidden="true"></span><h3>Airtel Xstream: Watch Together</h3></div>
           <p class="prob">Low DAU/MAU: viewers watch alone and leave, and people who live apart can't enjoy a show together the way they would in person.</p>
           <dl class="hm"><dt>Bet</dt><dd>Watch Together: synced playback in a party room, with invite links and host controls</dd><dt>Metric</dt><dd>DAU/MAU, guarded by sync latency and join success rate</dd></dl>
         </div>
@@ -1503,7 +1517,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <article id="case-emergent" class="case" data-tags="growth">
         <div class="body">
           <div class="tagrow"><span class="kind">Monetization · AI builder</span><span class="ctx">Product case</span></div>
-          <div class="title"><span class="logo">E</span><h3>Emergent: more paid subscriptions</h3></div>
+          <div class="title"><span class="logo brand wide" role="img" aria-label="Emergent logo" data-mark="logos/emergent-mark.png"><img src="logos/emergent.png" alt="" aria-hidden="true"></span><h3>Emergent: more paid subscriptions</h3></div>
           <p class="prob">Users couldn't see the value before paying, couldn't try before committing, and couldn't buy credits flexibly.</p>
           <dl class="hm"><dt>Bet</dt><dd>Pay-per-use credits plus custom credit add-ons on Pro and Team plans</dd><dt>Metric</dt><dd>Free-plan activation, then subscription conversion</dd></dl>
         </div>
@@ -1527,7 +1541,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <article id="case-paytm" class="case" data-tags="growth">
         <div class="body">
           <div class="tagrow"><span class="kind">Conversion · Fintech</span><span class="ctx">Product case · SPJIMR</span></div>
-          <div class="title"><span class="logo" data-slug="paytm">P</span><h3>Paytm: fixing the recharge funnel</h3></div>
+          <div class="title"><span class="logo brand wide" role="img" aria-label="Paytm logo"><img src="logos/paytm.png" alt="" aria-hidden="true"></span><h3>Paytm: fixing the recharge funnel</h3></div>
           <p class="prob">Only 35% of users landing on bill pay complete a transaction, and 60% return the next month.</p>
           <dl class="hm"><dt>Bet</dt><dd>PayExpress: single-tap pay with auto-applied coupons and plan nudges</dd><dt>Metric</dt><dd>Transaction completion time and rate</dd></dl>
         </div>
@@ -1750,7 +1764,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   const mono = (t,slug) => `<span class="logo sm ev-logo"${slug?` data-slug="${slug}"`:""}>${t}</span>`;
   const SRC = {
     "job-vista":["Vista · APM",LOGO.vista], "job-verizon":["Verizon · Full Stack Dev",LOGO.verizon], "job-indofast":["Indofast · PM",LOGO.indofast],
-    "case-emergent":["Case · Emergent",mono("E")], "case-paytm":["Case · Paytm",mono("P","paytm")], "case-mmt":["Case · MakeMyTrip",mono("MMT","makemytrip")], "case-netflix":["Case · Netflix",mono("N","netflix")],
+    "case-emergent":["Case · Emergent",'<span class="logo sm brand ev-logo wide" role="img" aria-label="Emergent logo"><img src="logos/emergent.png" alt="" aria-hidden="true"></span>'], "case-paytm":["Case · Paytm",'<span class="logo sm brand ev-logo wide" role="img" aria-label="Paytm logo"><img src="logos/paytm.png" alt="" aria-hidden="true"></span>'], "case-mmt":["Case · MakeMyTrip",'<span class="logo sm brand ev-logo wide" role="img" aria-label="MakeMyTrip logo"><img src="logos/makemytrip.png" alt="" aria-hidden="true"></span>'], "case-netflix":["Case · Netflix",'<span class="logo sm brand ev-logo fill" role="img" aria-label="Netflix logo"><img src="logos/netflix.png" alt="" aria-hidden="true"></span>'],
     "case-stockswipe":["Pitch · StockSwipe",mono("SS")], "case-sos":["Pitch · ShopOnSpot",mono("SoS")], "case-mallorama":["Concept · Mallorama",mono("M")], "case-travelsite":["Case · TravelSite",mono("TS")]
   };
   const COMPS = [
@@ -1968,7 +1982,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       b.dataset.tags = a.dataset.tags;
       const title = a.querySelector("h3").textContent.split(":")[0];
       const badge = a.querySelector(".badge");
-      b.innerHTML = `${badge ? '<span class="ribbon" aria-hidden="true"></span>' : ""}<span class="band"></span><span class="sp-title">${title}</span><span class="band b2"></span><span class="sp-mono">${a.querySelector(".title .logo").textContent}</span>`;
+      b.innerHTML = `${badge ? '<span class="ribbon" aria-hidden="true"></span>' : ""}<span class="band"></span><span class="sp-title">${title}</span><span class="band b2"></span>${(() => { const L = a.querySelector(".title .logo"), im = L.querySelector("img"); return im ? `<span class="sp-mono sp-img"><img src="${L.dataset.mark || im.getAttribute("src")}" alt=""></span>` : `<span class="sp-mono">${L.textContent}</span>`; })()}`;
       b.setAttribute("aria-label", a.querySelector("h3").textContent + (badge ? " · " + badge.textContent : ""));
       b.addEventListener("click", () => b.getAttribute("aria-selected") === "true" ? close() : open(i));
       shelf.appendChild(b);
