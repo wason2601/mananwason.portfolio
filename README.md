@@ -1,16 +1,12 @@
-# Manan Wason · Product Manager
+# Manan Wason · Portfolio
 
-Portfolio site: https://wason2601.github.io/mananwason.portfolio/
+Static site for GitHub Pages. `index.html` is the whole site; `Manan_Wason_CV.pdf` is the CV behind the Download CV buttons.
 
-One static page (`index.html`) with real company logos, Simple Icons for tools, and the cover of each case study linking to its full PDF in `cases/`. The old page addresses (`/shipped`, `/experience`, `/skills`, `/recognition`, `/case-studies`, `/education`) redirect to the matching section.
+## Publish
+1. Create a new public repository on GitHub named `mananwason.github.io` (gives the address https://mananwason.github.io) — or any name, e.g. `portfolio` (gives https://mananwason.github.io/portfolio).
+2. Upload `index.html`, `Manan_Wason_CV.pdf` and `.nojekyll` to the repository root (Add file → Upload files → Commit).
+3. Settings → Pages → Build and deployment → Source: "Deploy from a branch", Branch: `main`, folder `/ (root)` → Save.
+4. Wait a minute or two; the address appears at the top of the Pages settings.
 
-## Libraries (vendored in `js/`, no CDN)
-
-- GSAP 3.15 with ScrollTrigger, SplitText and Flip: heading reveals, case-study filter
-- Lenis 1.3: smooth scrolling, synced to ScrollTrigger
-- Motion 15 (mini + spring): spring hover and press
-- ninja-keys 1.2: the ⌘K / Ctrl+K command menu
-- anime.js 3.2: hero entrance, counting launch figures, email underline
-- View Transitions API: the theme switch
-
-A seasonal touch runs in December (light snow, a tree mark) and January (a sparkle mark, one small confetti burst). All motion switches off for visitors who turn on reduced motion.
+## Update later
+Replace `index.html` (or the PDF) with a new version and commit; the site redeploys automatically.
