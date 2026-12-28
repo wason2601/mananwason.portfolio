@@ -1078,8 +1078,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sp-mono.sp-img{background:#fff;border-color:#fff;padding:4px;overflow:hidden;opacity:1}
 .sp-mono.sp-img img{width:100%;height:100%;object-fit:contain;display:block}
 </style>
+<style id="pm-loader-css">
+.co{width:calc(var(--h) * 3)!important}
+#pmload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(180deg,var(--hero1),var(--hero2));color:#fff;transition:opacity .45s ease,visibility .45s;font-family:var(--display)}
+#pmload.out{opacity:0;visibility:hidden}
+html.pml-skip #pmload{display:none}
+#pmload .pml{display:grid;justify-items:center;gap:18px;padding:24px;text-align:center}
+#pmload .pml-k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+#pmload .pml-v{font-size:clamp(44px,9vw,104px);line-height:1;text-transform:uppercase;letter-spacing:.01em;height:1em;overflow:hidden;min-width:6ch}
+#pmload .pml-v span{display:block;animation:pml-in .26s cubic-bezier(.2,.8,.2,1) both}
+#pmload .pml-v span.done{color:var(--neon)}
+#pmload .pml-bar{width:min(260px,60vw);height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+#pmload .pml-bar i{display:block;height:100%;width:0;background:var(--neon);transition:width .2s linear}
+@keyframes pml-in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#pmload .pml-v span{animation:none}#pmload{transition:none}}
+@media print{#pmload{display:none}}
+</style>
+<script id="pm-loader-gate">try{if(sessionStorage.getItem('pml')||/[?&]noloader/.test(location.search))document.documentElement.classList.add('pml-skip')}catch(e){}</script>
 </head>
 <body>
+<div id="pmload" role="status" aria-live="polite" aria-label="Loading Manan Wason's portfolio"><div class="pml"><div class="pml-k">Manan Wason · Product Manager</div><div class="pml-v" id="pmlv"><span>Discovering</span></div><div class="pml-bar"><i id="pmlb"></i></div></div></div>
+<script id="pm-loader-js">(function(){var el=document.getElementById('pmload');if(!el||document.documentElement.classList.contains('pml-skip')){if(el)el.remove();return}
+var V=['Discovering','Interviewing','Prioritizing','Scoping','Prototyping','Testing','Shipping','Measuring','Iterating'],v=document.getElementById('pmlv'),b=document.getElementById('pmlb'),i=0,loaded=false,t0=Date.now(),MIN=1800,MAX=4000,STEP=200;
+try{document.documentElement.style.overflow='hidden'}catch(e){}
+var tm=setInterval(function(){i++;if(i<V.length){v.innerHTML='<span>'+V[i]+'</span>';b.style.width=Math.round(i/V.length*100)+'%'}if((i>=V.length-1&&loaded&&Date.now()-t0>=MIN)||Date.now()-t0>MAX)finish()},STEP);
+function finish(){clearInterval(tm);v.innerHTML='<span class="done">Shipped.</span>';b.style.width='100%';setTimeout(function(){el.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('pml','1')}catch(e){}setTimeout(function(){el.remove()},500)},380)}
+if(document.readyState==='complete')loaded=true;else addEventListener('load',function(){loaded=true});})();</script>
+
 <script>window.PAGEMAP={"shipped":"shipped","experience":"experience","glance":"skills","recognition":"recognition","work":"case-studies","education":"education"};</script>
 <div class="pg-root" data-page="skills">
 <div class="topbar">
